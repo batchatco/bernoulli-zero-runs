@@ -231,7 +231,7 @@ After multiplying by $j^{1-k}\equiv j^{p-k}\pmod p$, the exponents of $j$ range 
 Theorems~1 and~2, Corollary~3, the Euler run bounds and the depth-two results are formally machine-checked end-to-end in Lean~4 (\texttt{v4.35.0}) against a pinned Mathlib revision (\nolinkurl{56a005855ea17e0b0958f73ec801ae140b0a1679}), with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, custom axioms, or warning suppressions (\nolinkurl{-DwarningAsError=true} and \nolinkurl{-DautoImplicit=false}). In particular, within the \texttt{Seki} namespace, the four pure-Mathlib entry points \nolinkurl{seki_bernoulli_num_bound}, \nolinkurl{bernoulli_num_run_bound}, \nolinkurl{seki_bernoulli_wieferich_num_bound}, and \nolinkurl{exists_nonzero_depth_two_harmonic_sum} are stated solely in terms of Mathlib's \texttt{Nat.Prime}, \texttt{bernoulli}, \texttt{Rat.num}, \texttt{ZMod}, and \texttt{Finset.Ico}, with zero project definitions in their signatures.
 
 The formalization spans $4$ proof modules ($130$ source lemma and theorem statements):
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item \texttt{Graded.lean}: Lemma~5 (\nolinkurl{graded_pairing_run}), support reductions (\nolinkurl{odd_slots}, \nolinkurl{mixed_slots}), and endpoint arithmetic (\nolinkurl{terminal_square}).
 \item \texttt{BernoulliHankel.lean}: $p$-integrality of $B_j$ for $j\le p-2$, $pB_{p-1}\equiv-1\pmod p$, the logarithm-free polynomial proof of Lemma~4, and invertibility of $C$ and $C^+$.
 \item \texttt{MomentIdentity.lean}: Genocchi and Euler definitions (with \nolinkurl{eulerNumber_egf_mul_two_cosh} tying \texttt{eulerNumber} directly to Mathlib's \nolinkurl{PowerSeries.exp}), the base-$2$ Wieferich characterization, the pole-free convolution identities in $\mathbb Q[X][[t]]$, and the shifted moment identity (5).
@@ -245,7 +245,7 @@ Bradley Arthur Taylor selected the research problem and publication scope, direc
 
 \section*{Data and Code Availability}
 
-The standalone Lean~4 formalization ($4$ modules, \texttt{AxiomAudit.lean}, \texttt{SHA256SUMS}, pinned \texttt{lean-toolchain} and \texttt{lakefile.toml}), verification and Python check scripts, and LaTeX source are maintained in the \texttt{bernoulli-zero-runs} release package (\url{https://github.com/batchatco/bernoulli-zero-runs}).
+The standalone Lean~4 formalization ($4$ modules, \texttt{AxiomAudit.lean}, \texttt{SHA256SUMS}, pinned \texttt{lean-toolchain} and \texttt{lakefile.toml}), verification and Python check scripts, and LaTeX source are publicly available at \url{https://github.com/batchatco/bernoulli-zero-runs} and archived on Zenodo (\href{https://doi.org/10.5281/zenodo.25615446}{DOI:\,\nolinkurl{10.5281/zenodo.25615446}}; \texttt{v1.0.0}: \href{https://doi.org/10.5281/zenodo.25615447}{\nolinkurl{10.5281/zenodo.25615447}}).
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{2pt}

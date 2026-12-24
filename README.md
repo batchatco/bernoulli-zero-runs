@@ -1,9 +1,10 @@
 # Consecutive Zeros of Bernoulli, Genocchi, and Euler Numbers Modulo a Prime
 
 [![Verify Lean 4 Proofs](https://github.com/batchatco/bernoulli-zero-runs/actions/workflows/verify.yml/badge.svg)](https://github.com/batchatco/bernoulli-zero-runs/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25615446.svg)](https://doi.org/10.5281/zenodo.25615446)
 
 **Author:** Bradley Arthur Taylor (ORCID: [0009-0006-5164-4676](https://orcid.org/0009-0006-5164-4676))  
-**Manuscript (v1.0.0):** [local PDF](paper/main.pdf) ([`paper/main.tex`](paper/main.tex))  
+**Manuscript (v1.0.0):** [Zenodo Preprint v1.0.0 (DOI: 10.5281/zenodo.25615447)](https://zenodo.org/records/25615447) · [All versions (Concept DOI: 10.5281/zenodo.25615446)](https://doi.org/10.5281/zenodo.25615446) · [local PDF](paper/main.pdf) ([`paper/main.tex`](paper/main.tex))  
 **Lean 4 Formalization:** [`lean/MainBounds.lean`](lean/MainBounds.lean) · [`lean/AxiomAudit.lean`](lean/AxiomAudit.lean) · [`lean/SHA256SUMS`](lean/SHA256SUMS)
 
 ## Main Theorems
@@ -115,7 +116,9 @@ make -C paper clean
   month        = dec,
   year         = 2026,
   version      = {1.0.0},
-  url          = {https://github.com/batchatco/bernoulli-zero-runs}
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25615446},
+  url          = {https://doi.org/10.5281/zenodo.25615446}
 }
 ```
 

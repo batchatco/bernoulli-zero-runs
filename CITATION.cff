@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-5164-4676"
 date-released: "2026-12-24"
 version: "1.0.0"
+doi: "10.5281/zenodo.25615446"
 license:
   - MIT
   - CC-BY-4.0
