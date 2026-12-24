@@ -1,0 +1,9 @@
+terminal Euler pair 149 E_(p-5), E_(p-3), E_(p-1) [109, 0, 0]
+terminal Euler pair 241 E_(p-5), E_(p-3), E_(p-1) [133, 0, 0]
+primes 5..599 107 alternating sums 14592
+nonempty runs by endpoint through p-1 (Genocchi, Euler) [183, 93]
+Genocchi pairs [(491, 336, 338), (587, 90, 92)] Euler pairs [(149, 146, 148), (241, 238, 240)]
+moment comparisons 848 diagonal blocks through p=73 8463
+signed binomial changes through p=73 7813
+support stress (offset pairs, distinct negative slots summed by instance) (18880, 900)
+PASS

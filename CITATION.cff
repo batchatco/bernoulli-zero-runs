@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this formalization or preprint, please cite it as below."
+title: "Consecutive zeros of Bernoulli, Genocchi, and Euler numbers modulo a prime"
+type: software
+authors:
+  - family-names: Taylor
+    given-names: Bradley Arthur
+    orcid: "https://orcid.org/0009-0006-5164-4676"
+date-released: "2026-12-24"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/batchatco/bernoulli-zero-runs"
+keywords:
+  - Lean 4
+  - formal verification
+  - number theory
+  - Bernoulli numbers
+  - Genocchi numbers
+  - Euler numbers
+  - irregular primes
+  - finite multiple zeta values
+  - Hankel determinants

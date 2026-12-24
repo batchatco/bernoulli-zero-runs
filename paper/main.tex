@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{booktabs,microtype,fancyhdr,titlesec,xcolor}
+\definecolor{accent}{HTML}{195963}
+\definecolor{ink}{HTML}{192934}
+\definecolor{muted}{HTML}{475F6A}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,pdfencoding=auto,
+  pdftitle={Consecutive zeros of Bernoulli, Genocchi, and Euler numbers modulo a prime},
+  pdfauthor={Bradley Arthur Taylor},
+  pdfsubject={Number Theory; Formal Verification},
+  pdfkeywords={Bernoulli numbers, Genocchi numbers, Euler numbers, irregular primes, finite multiple zeta values, Hankel determinants, Lean 4}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Bernoulli, Genocchi, and Euler zero runs}
+\fancyhead[R]{\small\sffamily\color{muted}A square-root bound for Seki's least weight}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Bradley Arthur Taylor\quad $\cdot$\quad 24 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{accent}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 3pt minus 1pt}{2pt}
+\newcommand\papertitle[1]{{\sffamily\bfseries\fontsize{20pt}{24pt}\selectfont
+  \color{ink}\raggedright #1\par}\vspace{6pt}}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fin}{\hfill$\square$}
+\newcommand{\hd}[1]{{\sffamily\bfseries\color{accent}#1}\enspace}
+\newcommand{\thm}[2]{\par\hd{Theorem #1.}\emph{#2}\par\nopagebreak}
+\newcommand{\cor}[2]{\par\hd{Corollary #1.}\emph{#2}\par\nopagebreak}
+\newcommand{\lem}[2]{\par\hd{Lemma #1.}\emph{#2}\par\nopagebreak}
+\newcommand{\rem}[1]{\par\hd{Remark.}#1\par}
+\newcommand{\pf}{\textit{Proof.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\begin{document}
+
+\papertitle{Consecutive zeros of Bernoulli, Genocchi,\\and Euler numbers modulo a prime}
+
+{\sffamily\normalsize\color{ink}\textbf{Bradley Arthur Taylor}}\\
+{\small\sffamily\color{muted}Independent researcher\quad $\cdot$\quad 24 December 2026}\par\vspace{8pt}
+
+{\small
+\noindent\hd{Abstract.}
+For each prime $p\ge5$, let $\delta_p$ be the least odd $k\in[3,p-2]$ for which $B_{p-k}\not\equiv0\pmod p$. We prove $\delta_p\le\sqrt{4p+13}-2$, giving the uniform power saving requested in Seki's Remark~3. If $h$ consecutive even Bernoulli numbers vanish modulo $p$ and the last index is $n\le p-3$, then $h^2+5h+2(h\bmod 2)\le n$. The same bound holds for Genocchi numbers through $n=p-1$. A run of length $h$ yields a block-triangular minor of order $h^2/2+O(h)$ whose diagonal blocks come from two Bernoulli Hankel matrices. For Euler numbers the method gives $\delta_p(E)\le\sqrt{8p+9}-2$. We sharpen the Bernoulli bound at base-$2$ Wieferich primes and the Euler bound at primes $p\equiv1\pmod4$, and prove fixed-prime nonvanishing of depth-two finite harmonic sums. Lean~4 (\texttt{v4.35.0} with Mathlib) verifies Theorems~1 and~2, Corollary~3, the Euler run bounds and the depth-two results across four modules replayed by \texttt{leanchecker}. A separate argument using Kummer's congruence bounds runs of Bernoulli numerators divisible by $p$ in arbitrary intervals by $O(\sqrt p)$.
+
+\vspace{3pt}
+\noindent{\sffamily\footnotesize\color{muted}\textbf{MSC 2020:} 11B68, 11M32, 11A07, 15B05, 68V20.\qquad \textbf{Keywords:} Bernoulli numbers, Genocchi numbers, Euler numbers, irregular primes, finite multiple zeta values, Hankel determinants, Lean~4.}
+}\par\vspace{6pt}
+\noindent\rule{\textwidth}{0.35pt}\par\vspace{4pt}
+
+\section{1. The least weight and local zero runs}
+
+Use the standard exponential generating functions
+\[
+ \frac{t}{e^t-1}=\sum_{j\ge0}B_j\frac{t^j}{j!},\qquad
+ G_j=2(1-2^j)B_j,\qquad \sech t=\sum_{j\ge0}E_j\frac{t^j}{j!}.
+\]
+Throughout, $p\ge5$ is prime. For $A\in\{B,E\}$, let $\delta_p(A)$ be the least odd integer $k$ in $[3,p-2]$ such that $A_{p-k}\ne0$ in $\F$. These minima exist since $B_2=1/6$ and $E_2=-1$. Write $\delta_p=\delta_p(B)$.
+
+\thm{1}{For every prime $p\ge5$,
+\[
+ \boxed{\displaystyle\quad \delta_p\le\sqrt{4p+13}-2,\qquad
+                  \delta_p(E)\le\sqrt{8p+9}-2.\quad} \tag{1}
+\]}
+
+Seki \cite[Proposition~5 and Remark~3]{S} (cf.\ Remark~5.7 in the preprint \arxiv{2310.06809}) proved a linear upper bound $\delta_p\lesssim p/2$ and asked for an intermediate power-saving improvement $\delta_p\le p^{1-\eps}$ with $\eps>0$. Since $\sqrt{4p+13}-2\le 2\sqrt{p}$ for every $p\ge5$ (and $2\sqrt{p}\le p^{3/4}$ for $p\ge17$), Theorem~1 gives $\delta_p\le 2\sqrt{p}$ for every prime $p\ge5$ and $\delta_p\le p^{3/4}$ for all $p\ge5$ (checking $\delta_p=3$ for $p\in\{5,7,11,13\}$ directly). Seki's Problem~4 asks for an absolute constant upper bound independent of $p$ for all $p\ge5$ (Seki also asks whether $\delta_p\le5$ always holds), which remains open.
+
+Matsusaka \cite{M} and Bachmann \cite{B} report $\delta_p\le5$ and $\delta_p=3$, respectively, for infinitely many primes. Ogarko \cite{O1,O2} reports lower natural densities exceeding $29.46\%$ for non-Wolstenholme primes ($\delta_p=3$) and $33.47\%$ for base-$2$ non-Wieferich primes. Theorem~1 gives a bound for each prime. Carlitz \cite{C} proved that irregular primes are infinite in number. For global bounds on irregular indices see Skula \cite{Sk} and Ullom \cite{U}, and for computations see \cite{J,HHO}. Our estimate controls each run separately.
+
+\thm{2}{Let $n$ be even, $2h\le n\le p-1$, and $h\ge1$. Suppose the $h$ successive values $A_{n-2h+2},\ldots,A_{n-2},A_n$ vanish in $\F$. With $\eps_h\in\{0,1\}$ the parity of $h$, we have
+\[
+ h^2+5h+2\eps_h\ \le\
+ \begin{cases}
+ n & A=G,\ \text{or } A=B\text{ and } n\le p-3,\\
+ 2n+2 & A=E.
+ \end{cases} \tag{2}
+\]}
+
+For Bernoulli numbers we always impose $n\le p-3$. In this range the coefficients of $t/(e^t-1)$ are $p$-integral by inversion of $(e^t-1)/t$, and Bernoulli vanishing implies Genocchi vanishing without division by $1-2^j$. The bound for $G$ is attained at $h=1$, $n=8$, $p=17$ (since $2^8\equiv1\pmod{17}$ gives $G_8\equiv0\pmod{17}$). For Theorem~1, put $n=p-3$ and $h=(\delta_p(A)-3)/2$; when $h>0$, use $(2h+5)^2=4(h^2+5h)+25$, while for $h=0$ both bounds in (1) are immediate.
+
+Because the Genocchi case of Theorem~2 reaches $n=p-1$, base-$2$ Wieferich primes admit an endpoint sharpening.
+
+\cor{3}{Let $p\ge5$ be prime, set $w_p=1$ if $p^2\mid 2^{p-1}-1$ and $w_p=0$ otherwise, and let $h=(\delta_p-3)/2$. Then
+\[
+ (\delta_p+2+2w_p)^2+8\eps_{h+w_p}\le 4p+13+8w_p. \tag{3}
+\]}
+\pf From the Bernoulli recurrence $\sum_{j=0}^{p-1}\binom{p}{j}B_j=0$ and the $p$-integrality of $B_0,\ldots,B_{p-2}$, every term with $1\le j\le p-2$ is divisible by $p$, leaving $pB_{p-1}\equiv -B_0=-1\pmod p$. Writing $2^{p-1}-1=pq$, we obtain $G_{p-1}=2(1-2^{p-1})B_{p-1}=-2q(pB_{p-1})\equiv 2q\pmod p$. Hence $G_{p-1}\equiv0\pmod p$ if and only if $p^2\mid 2^{p-1}-1$. When $w_p=1$, adjoining $G_{p-1}\equiv0\pmod p$ yields $h+1$ consecutive vanishing even Genocchi numbers ending at $n=p-1$, and Theorem~2 gives $(h+1)^2+5(h+1)+2\eps_{h+1}\le p-1$; multiplying by $4$ and adding $25$ yields $(\delta_p+4)^2+8\eps_{h+1}\le 4p+21$. When $w_p=0$, Theorem~2 at $n=p-3$ gives (3) for $h\ge1$, and $h=0$ is immediate.\fin
+
+\section{2. A common rank calculation}
+
+\lem{4}{If $2h+1<p$, the matrix $(B_{i+j})_{1\le i,j\le h}$ is invertible over $\F$. In particular, with $D=\lceil h/2\rceil$ and $F=\lfloor h/2\rfloor$, the two parity blocks
+\[
+ C=(B_{2(a+b+1)})_{0\le a,b<D},\qquad
+ C^+=(B_{2(a+b+2)})_{0\le a,b<F}
+\]
+are invertible whenever nonempty.}
+
+The closed-form determinant products in Dilcher and Jiu \cite[(1.7)--(1.9)]{DJ} also imply the block assertions. We give a direct proof to record the exact prime range $2h+1<p$.
+
+\pf Use the linear functional $\lambda(X^j)=B_j$ through degree $2h$. In the pairing $\lambda(PQ)$ replace the two monomial bases of $X\F[X]_{\le h-1}$ by $\binom Xi$ and $\binom{X+j-1}j$, respectively. Both changes of basis are triangular with invertible diagonals in $\F$. Over $\mathbb Q$,
+\[
+ \lambda\big((1+s)^X(1-t)^{-X}\big)
+ =(1-t)\frac{\log(1+s)-\log(1-t)}{s+t},
+\]
+which is the defining series evaluated at $\log(1+s)-\log(1-t)$; the divided difference has coefficient $(-1)^i/(i+j+1)$ at $s^it^j$. Equivalently, without logarithms (as implemented in Lean), the Faulhaber difference relation $\lambda(P(X+1)-P(X))=P'(0)$ and induction on $i$ give
+\[
+ \lambda\!\left(\binom{X}{i}\binom{X+j-1}{j}\right)
+ =\frac{(-1)^{i+1}}{(i+j)(i+j+1)}
+ =(-1)^{i+1}\!\left(\frac1{i+j}-\frac1{i+j+1}\right)
+\]
+for all $i,j\ge1$. All denominators lie in $[2,2h+1]$ and are therefore units in $\F$. A column relation over $\F$ yields a rational function
+\[
+ R(X)=\sum_{j=1}^h\frac{c_j}{(X+j)(X+j+1)}
+\]
+vanishing at $X=1,\ldots,h$. Clearing $\prod_{j=1}^{h+1}(X+j)$ gives a polynomial of degree at most $h-1$ with $h$ distinct roots, hence identically zero. Taking residues at the successive poles $-1,\ldots,-h$ forces every $c_j=0$. Since $B_{i+j}=0$ whenever $i+j\ge3$ is odd, the original matrix splits into the two stated parity blocks.\fin
+
+\lem{5}{With $D,F$ as in Lemma~4, let $d$ range over $0,2,\ldots,2F$ and $j$ over $1,3,\ldots,2D-1$. Suppose vectors $R_{d,r}$ and $S_{j,s}$ in $\F^\Omega$ for $r,s\ge0$ have dot products zero for $r+s\le d+j$, and equal to $\kappa B_{d+j+1}$ for $r+s=d+j+1$, with fixed $\kappa\ne0$. If $2h+1<p$, then
+\[
+ |\Omega|\ge F(F+1)+2D+D^2=(h^2+3h+2\eps_h)/2. \tag{4}
+\]}
+\pf Grade rows by $c=r-d$ and columns by $c'=1+j-s$. Since $r+s=d+j+1+c-c'$, entries vanish for $c<c'$. At equal grades $c=c'$ the matrix is $\kappa(B_{d+j+1})$, restricted by $d\ge-c$ and $j\ge c-1$. For $-2F\le c<0$ the surviving rows are among $d=2,4,\ldots,2F$; on the first $F$ columns these are rows of $C^+$, so their ranks sum to $\sum_{k=1}^F 2k=F(F+1)$. At $c=0,1$ the first $D$ rows give $C$, contributing $2D$. For $2\le c\le2D$ the remaining columns are independent by the same block $C$ and contribute $\sum_{k=1}^D (2k-1)=D^2$. Taking a full-rank square minor in each diagonal block yields a nonsingular block-triangular minor of order $F(F+1)+2D+D^2$. Since the pairing factors through $\F^\Omega$, (4) follows.\fin
+
+\section{3. From a zero run to a pairing}
+
+\hd{Proof of Theorem 2.} For $A=B$ with $n\le p-3$, the identity $G_j=2(1-2^j)B_j$ implies that $B_j\equiv0\pmod p$ forces $G_j\equiv0\pmod p$, so the Bernoulli case reduces immediately to $A=G$. We therefore consider $A\in\{G,E\}$.
+
+As $G_2=E_2=-1$, a zero run requires $2h+2\le n\le p-1$; in particular, $2h+1<p$. Choose $f(t)$ as follows and write $f_i=[t^i]f(t)$:
+\[
+\begin{array}{c@{\qquad}l@{\qquad}l@{\qquad}c}
+ A & f(t)&\text{coefficients at even }j\ge2& v\\
+ \midrule
+ G & \tanh(t/2) & f_{j-1}=-G_j/j! & \text{odd}\\
+ E & \sech t+\tanh t & f_j=E_j/j! & \text{even}
+\end{array}
+\]
+The first identity follows from $2t/(e^t+1)=t(1-\tanh(t/2))$. Both series have $p$-integral coefficients through degree $p-1$ by direct inversion (for $G$, $[t^{p-1}]\tanh(t/2)=0$, while $f_{p-2}=-G_{p-1}/(p-1)!$ is $p$-integral by the proof of Corollary~3). Work over $\mathbb Q$ first and reduce modulo $p$ in these degrees. Let $v$ be the last occupied index of the indicated parity strictly preceding the zero run. Thus $f_v\ne0$, $f_{v+2}=\cdots=f_{v+2h}=0$, and
+\[
+ G:\quad 1\le v\le n-2h-1,\ \text{with } f_i=0\text{ for all even }i;\qquad\qquad
+ E:\quad 2\le v\le n-2h.
+\]
+
+\hd{The moment identity.} For odd $1\le l\le 2h-1$, $m=v+l$ and $j\in\mathbb Z$, we claim in $\F$
+\[
+ \sum_{x=0}^{m}(x-j)^u f_x f_{m-x}
+ =\begin{cases}0&0\le u\le l,\\
+ -2v f_v B_{l+1}&u=l+1.\end{cases} \tag{5}
+\]
+In case $G$, use $f(Xt)f(t)-1=\coth((X-1)t/2)(f(t)-f(Xt))$. In case $E$, $m=v+l$ is odd, so only the cross terms between $\sech$ and $\tanh$ contribute to $[t^m](f(Xt)f(t))$, and they satisfy
+\[
+ \tanh(Xt)\sech t+\sech(Xt)\tanh t
+   =\coth((X-1)t/2)(\sech t-\sech(Xt)),
+\]
+since multiplying by $\cosh(Xt)\cosh t$ reduces this to the addition formula for $\sinh$. Writing $\frac{(X-1)t}{2}\coth\!\left(\frac{(X-1)t}{2}\right)=\sum_{b\ge0\text{ even}}\frac{B_b}{b!}(X-1)^b t^b$, clearing the factor $(X-1)t$, and extracting $[t^{m+1}]$ gives the polynomial identity
+\[
+ \sum_{x=0}^{m} f_xf_{m-x}X^x
+ =-2\!\!\sum_{\substack{0\le b\le m\\ b\ {\rm even}}}
+ \frac{B_b}{b!} f_{m+1-b}(X-1)^b(1+X+\cdots+X^{m-b}).
+\]
+Here $m\le p-2$ and $m+1\le p-1$ (and $m\le p-3$ in case $G$). For even $b\le l$ the index $m+1-b$ belongs to $\{v+2,v+4,\ldots,v+2h\}$, so these terms vanish in $\F$. At $b=l+1$ the geometric sum $1+X+\cdots+X^{v-1}$ evaluates to $v$ at $X=1$. Substituting $X\mapsto X+1$ extracts the binomial moments $\sum_{x=0}^m\binom{x}{u}f_xf_{m-x}$, which vanish for $u\le l$ and equal $-2vf_v B_{l+1}/(l+1)!$ at $u=l+1$. Expanding $(x-j)^u-u!\binom{x}{u}$ in the falling binomial basis of degree $<u$ proves (5).
+
+\hd{Keeping both ends of the convolution.} Extend $f_i$ by zero outside $[0,p-1]$. With the offsets $d,j$ of Lemma~5 take $l=d+j$, which is odd and at most $2F+2D-1=2h-1$. Set
+\[
+ R_{d,r}(i)=i^r f_{v+d-i},\qquad S_{j,s}(i)=i^s f_{i+j}.
+\]
+The dot product over integer $i$ is (5) with $x=i+j$ and $u=r+s$, and the scalar $\kappa=-2vf_v$ is a unit in $\F$. It remains to count the union of contributing coordinates over all pairs $(d,j)$.
+
+In any nonzero summand both subscripts lie in $[0,m]$. Neither can exceed $v$ if it has the parity of $v$, since $m\le v+2h-1$. In case $G$ both subscripts must be odd and at most $v$; thus $i$ is even and $0\le i\le v-1$, giving $|\Omega|=(v+1)/2$. Lemma~5 yields
+\[
+ h^2+3h+2\eps_h\le v+1\le n-2h.
+\]
+In case $E$ the subscripts have opposite parities and the even one must lie in $[0,v]$. If $i$ is even, then $0\le v+d-i\le v$ so $0\le i\le v+2F$. If $i$ is odd, then $0\le i+j\le v$ so $1-2D\le i\le v-1$. Thus a single coordinate set for all pairings is
+\[
+ \Omega=\{0,2,\ldots,v+2F\}\ \cup\
+          \{1-2D,3-2D,\ldots,v-1\}.
+\]
+In particular, negative odd coordinates are retained, so no polynomial factor is needed to cancel the left boundary. Counting gives
+\[
+ \frac{h^2+3h+2\eps_h}{2}\le
+ \underbrace{(v/2+F+1)+(v/2+D)}_{|\Omega|=v+h+1}\le n-h+1,
+\]
+which rearranges to $h^2+5h+2\eps_h\le 2n+2$ and completes the proof of Theorem~2.\fin
+
+\section{4. An alternating sum and periodic Euler runs}
+
+For $N=(p-1)/2$ the finite geometric sum gives
+\[
+ 2\sum_{r=0}^{N-1}(-1)^r e^{(2r+1)t}
+ =\sech t-(-1)^N e^{pt}(1-\tanh t).
+\]
+Compare coefficients of $t^m/m!$ for positive even $m$. Because $\tanh t$ is odd and its coefficients in the $t^k/k!$ normalization are integers (by $\cosh t\cdot\tanh t=\sinh t$ and binomial convolution), the series $1-\tanh t$ has integral $t^k/k!$ coefficients and \emph{no positive even-degree terms}. Hence at any positive even $m$, the $k=m$ term in $e^{pt}(1-\tanh t)$ vanishes and every term with $k<m$ carries a factor $p^{m-k}$ with $m-k\ge1$. The final term therefore contributes zero modulo $p$, even when $m\ge p$, and we obtain
+\[
+ E_m\equiv 2\sum_{r=0}^{N-1}(-1)^r(2r+1)^m\pmod p. \tag{6}
+\]
+In particular, $E_{p-1}\equiv 1-(-1)^N\pmod p$, and $E_m$ is periodic modulo $p$ with period $p-1$ on positive even indices. For $m=p-k$ with odd $3\le k\le p-2$, Fermat's little theorem allows replacing $(2r+1)^{p-k}$ by $(2r+1)^{1-k}$. Theorem~1 therefore produces a nonzero alternating odd-reciprocal sum at some even weight $k-1\le\sqrt{8p+9}-3$.
+
+Write $w=1$ if $p\equiv1\pmod4$ and $w=0$ otherwise. The case $w=0$, $\delta_p(E)=3$ is immediate. Otherwise adjoining the final zero $E_{p-1}\equiv0\pmod p$ when $w=1$ lets us apply Theorem~2 with $n=p-3+2w$ and $h=(\delta_p(E)-3)/2+w$, giving the endpoint sharpening
+\[
+ (\delta_p(E)+2+2w)^2\le8p+9+16w.
+\]
+Since $E_2=-1$ separates periods, every consecutive zero run of $E_m\bmod p$ on positive even indices has length at most $\lfloor(\sqrt{8p+9+16w}-5)/2\rfloor$. For $p=149,241$ the respective triples $(E_{p-5},E_{p-3},E_{p-1})$ are $(109,0,0)$ and $(133,0,0)$ modulo $p$, witnessing $E_{p-3}\equiv E_{p-1}\equiv0\pmod p$.
+
+\rem{In terms of the primitive quadratic Dirichlet character $\chi_{-4}$ modulo $4$, the generalized Bernoulli numbers satisfy $B_{m+1,\chi_{-4}}=-\frac{m+1}{2}E_m$ for even $m\ge0$. For even $2\le m\le p-3$, the factor $-(m+1)/2$ is a unit modulo $p$. Thus the least-weight result transfers under $E_{p-k}\mapsto B_{p-k+1,\chi_{-4}}$, as does the local run bound over this range. At $m=p-1$ the generalized Bernoulli value vanishes automatically.}
+
+\section{5. Bernoulli numerators, finite sums, and remarks}
+
+\hd{An arbitrary interval of even indices.} For every prime $p\ge5$ put $H_p=\lfloor(\sqrt{4p+13}-5)/2\rfloor$. Any run of successive positive even indices $m$ for which $p$ divides the numerator of $B_m$ in lowest terms has length at most $2H_p+1$. Indeed, by the von Staudt--Clausen theorem the run avoids multiples of $p-1$, so it is contained in a single open interval between two consecutive multiples of $p-1$. At most one index in this interval is divisible by $p$; by Adams' theorem (see \cite[\S1, (1.5)]{K}), such an index genuinely has $p\mid\operatorname{num}(B_m)$ because $B_m/m$ is $p$-integral whenever $p-1\nmid m$. Removing this multiple of $p$ if present splits the run into at most two pieces. For each remaining $m$, let $r\in[2,p-3]$ be the even representative of $m\bmod(p-1)$. Kummer's congruence \cite[(1.3)]{K} gives $B_m/m\equiv B_r/r\pmod p$, so each piece reduces to a run in Theorem~2 of length at most $H_p$. The proof for the first interval $[2,p-1]$ also applies when vanishing comes from the extra Genocchi factor $1-2^j$, as in the study of Genocchi irregularity in \cite{HKMS}.
+
+\hd{A depth-two finite harmonic sum.} For every odd $k$ in $[3,p-2]$ one has the classical congruence
+\[
+ \sum_{1\le i<j<p}\frac{1}{i\,j^{k-1}}\equiv B_{p-k}\pmod p. \tag{7}
+\]
+Replace $1/i$ by $i^{p-2}$ in $\F$ and apply Faulhaber's formula
+\[
+ \sum_{i=1}^{j-1}i^{p-2}=\frac1{p-1}
+ \sum_{r=0}^{p-2}\binom{p-1}{r}B_r j^{p-1-r}.
+\]
+After multiplying by $j^{1-k}\equiv j^{p-k}\pmod p$, the exponents of $j$ range from $p+1-k$ to $2p-1-k$, so the only multiple of $p-1$ occurs at $r=p-k$. Summing over $j\in\F^\times$ leaves only the $r=p-k$ term, with coefficient $-\binom{p-1}{p-k}/(p-1)\equiv(-1)^{p-k}=1\pmod p$. Hence by Theorem~1, at every prime $p\ge5$ this double sum is nonzero modulo $p$ at some odd weight $k\le\sqrt{4p+13}-2$. We emphasize that this is a \emph{fixed-prime} nonvanishing result (the weight $k$ may vary with $p$), distinct from nonvanishing of the finite multiple zeta value $\zeta_{\mathcal A}(1,k-1)$ in the Kaneko--Zagier ring $\mathcal A=(\prod_p\mathbb Z/p\mathbb Z)/(\bigoplus_p\mathbb Z/p\mathbb Z)$, which requires a single $p$-independent weight $k$ to survive for infinitely many primes.
+
+\rem{The family $f_a(t)=(1-a)/(e^t-a)$ includes the Genocchi generating function via $t f_{-1}(t)=2t/(e^t+1)$. We leave applications to Eulerian polynomials to separate work.}
+
+\section{6. Formal verification and computational checks}
+
+Theorems~1 and~2, Corollary~3, the Euler run bounds and the depth-two results are formally machine-checked end-to-end in Lean~4 (\texttt{v4.35.0}) against a pinned Mathlib revision (\nolinkurl{56a005855ea17e0b0958f73ec801ae140b0a1679}), with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, custom axioms, or warning suppressions (\nolinkurl{-DwarningAsError=true} and \nolinkurl{-DautoImplicit=false}). In particular, within the \texttt{Seki} namespace, the four pure-Mathlib entry points \nolinkurl{seki_bernoulli_num_bound}, \nolinkurl{bernoulli_num_run_bound}, \nolinkurl{seki_bernoulli_wieferich_num_bound}, and \nolinkurl{exists_nonzero_depth_two_harmonic_sum} are stated solely in terms of Mathlib's \texttt{Nat.Prime}, \texttt{bernoulli}, \texttt{Rat.num}, \texttt{ZMod}, and \texttt{Finset.Ico}, with zero project definitions in their signatures.
+
+The formalization spans $4$ proof modules ($130$ source lemma and theorem statements):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item \texttt{Graded.lean}: Lemma~5 (\nolinkurl{graded_pairing_run}), support reductions (\nolinkurl{odd_slots}, \nolinkurl{mixed_slots}), and endpoint arithmetic (\nolinkurl{terminal_square}).
+\item \texttt{BernoulliHankel.lean}: $p$-integrality of $B_j$ for $j\le p-2$, $pB_{p-1}\equiv-1\pmod p$, the logarithm-free polynomial proof of Lemma~4, and invertibility of $C$ and $C^+$.
+\item \texttt{MomentIdentity.lean}: Genocchi and Euler definitions (with \nolinkurl{eulerNumber_egf_mul_two_cosh} tying \texttt{eulerNumber} directly to Mathlib's \nolinkurl{PowerSeries.exp}), the base-$2$ Wieferich characterization, the pole-free convolution identities in $\mathbb Q[X][[t]]$, and the shifted moment identity (5).
+\item \texttt{MainBounds.lean}: Theorems~1 and~2, Corollary~3, the alternating Euler congruence (6) for all positive even indices, modulo-$p$ periodicity and arbitrary-interval Euler runs (\nolinkurl{eulerNumber_period_mod}, \nolinkurl{euler_run_bound_all}), the $p\equiv1\pmod4$ sharpening, the depth-two harmonic sum congruence (7) and nonvanishing theorem, and the pure-Mathlib wrapper theorems.
+\end{itemize}
+The audit script \texttt{AxiomAudit.lean} inspects all $542$ kernel declarations across these $4$ modules (including $517$ theorem-kind constants), rejects \texttt{unsafe} and \texttt{partial} declarations, verifies zero-definition-leakage examples, and permits only propositional extensionality (\texttt{propext}), classical choice (\texttt{Classical.choice}), and the quotient axiom (\texttt{Quot.sound}). All $4$ modules are replayed individually by \texttt{leanchecker} \nolinkurl{--verbose}. Independently, \texttt{scripts/check.py} performs zero-dependency exact series inversion and alternating-sum checks for all primes $5\le p\le599$, diagonal block rank and signed binomial basis checks through $p=73$, and adversarial support tests through $h=29$.
+
+\section*{Provenance and AI Disclosure}
+
+Bradley Arthur Taylor selected the research problem and publication scope, directed the investigation, reviewed the mathematical proofs, exposition, and literature citations, audited the Lean~4 formalization, and takes full responsibility for the mathematical correctness of this work. Large-language-model AI research and coding assistants were used extensively to explore proof strategies, refine the Euler and Wieferich arguments, formalize the Lean~4 modules, and assist in drafting and editing the manuscript. All main theorems of Sections~1--5 (except the classical Kummer/Adams arbitrary-interval deduction) are type-checked by the Lean~4 (\texttt{v4.35.0}) kernel across all $4$ modules and verified by \texttt{leanchecker} and \texttt{AxiomAudit.lean}.
+
+\section*{Data and Code Availability}
+
+The standalone Lean~4 formalization ($4$ modules, \texttt{AxiomAudit.lean}, \texttt{SHA256SUMS}, pinned \texttt{lean-toolchain} and \texttt{lakefile.toml}), verification and Python check scripts, and LaTeX source are maintained in the \texttt{bernoulli-zero-runs} release package (\url{https://github.com/batchatco/bernoulli-zero-runs}).
+
+\begin{thebibliography}{99}\small
+\setlength{\itemsep}{2pt}
+\bibitem{B} H.~Bachmann.
+\href{https://arxiv.org/abs/2612.09531}{There are infinitely many non-Wolstenholme and non-Wieferich primes}.
+Preprint (2026), \arxiv{2612.09531}.
+\bibitem{C} L.~Carlitz.
+\href{https://doi.org/10.1090/S0002-9939-1954-0061124-6}{Note on irregular primes}.
+\emph{Proc.\ Amer.\ Math.\ Soc.}\ 5 (1954), 329--331.
+\bibitem{DJ} K.~Dilcher and L.~Jiu.
+\href{https://doi.org/10.55016/ojs/cdm.v18i2.73995}{Hankel determinants of shifted sequences of Bernoulli and Euler numbers}.
+\emph{Contrib.\ Discrete Math.}\ 18 (2023), no.~2, 146--175.
+\bibitem{HHO} W.~Hart, D.~Harvey, and W.~Ong.
+\href{https://doi.org/10.1090/mcom/3211}{Irregular primes to two billion}.
+\emph{Math.\ Comp.}\ 86 (2017), no.~308, 3031--3049.
+\bibitem{HKMS} S.~Hu, M.-S.~Kim, P.~Moree, and M.~Sha.
+\href{https://doi.org/10.1016/j.jnt.2019.03.012}{Irregular primes with respect to Genocchi numbers and Artin's primitive root conjecture}.
+\emph{J.\ Number Theory} 205 (2019), 59--80.
+\bibitem{J} W.~Johnson.
+\href{https://doi.org/10.1090/S0025-5718-1975-0376606-9}{Irregular primes and cyclotomic invariants}.
+\emph{Math.\ Comp.}\ 29 (1975), no.~129, 113--120.
+\bibitem{K} B.~C.~Kellner.
+\href{https://doi.org/10.1090/S0025-5718-06-01887-4}{On irregular prime power divisors of the Bernoulli numbers}.
+\emph{Math.\ Comp.}\ 76 (2007), no.~257, 405--441.
+\bibitem{M} T.~Matsusaka.
+\href{https://arxiv.org/abs/2611.36287}{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}.
+Preprint (2026), \arxiv{2611.36287}.
+\bibitem{O1} V.~Ogarko.
+\href{https://arxiv.org/abs/2612.34727}{More than one quarter of primes are non-Wolstenholme}.\newline
+Preprint (2026), \arxiv{2612.34727}.
+\bibitem{O2} V.~Ogarko.
+\href{https://arxiv.org/abs/2612.36233}{More than one third of primes are non-Wieferich}.
+Preprint (2026), \arxiv{2612.36233}.
+\bibitem{S} S.~Seki.
+\href{https://math.colgate.edu/~integers/y22/y22.pdf}{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}.
+\emph{Integers} 24 (2024), Paper No.~A22, 14~pp., \arxiv{2310.06809}.
+\bibitem{Sk} L.~Skula.
+\href{https://doi.org/10.1515/crll.1980.315.92}{Index of irregularity of a prime}.
+\emph{J.\ Reine Angew.\ Math.}\ 315 (1980), 92--106.
+\bibitem{U} S.~V.~Ullom.
+\href{https://doi.org/10.1016/0022-314X(80)90053-0}{Upper bounds for $p$-divisibility of sets of Bernoulli numbers}.
+\emph{J.\ Number Theory} 12 (1980), no.~2, 197--200.
+\end{thebibliography}
+
+\end{document}
