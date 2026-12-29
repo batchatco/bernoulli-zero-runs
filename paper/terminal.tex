@@ -1,0 +1,97 @@
+\section{2. The terminal bounds by Appell polynomials}
+We prove Theorem~1 directly over $\F$. A translation identity propagates high-order zeros at a few points into a grid of zeros of a single polynomial. The Bernoulli grid has one extra order at each interior even point. The next two coefficients at the common roots of the grid and its translate give the correction in~(1).
+
+\subsection{2.1. Propagation}
+Write $TP(X)=P(X+2)$ and $D=p-2$. For either sequence write the relevant offset as $2b+1$, so $1\le b$ and $2b+1\le p-2$. For constants $a,q$ put
+\[
+ \mathcal D_{a,q}P=(X-a)P'-qP.
+\]
+The product rule gives
+\[
+ T\mathcal D_{a,q}=\mathcal D_{a-2,q}T,\qquad
+ \mathcal D_{a,q-1}\mathcal D_{s,q}
+ =\mathcal D_{s,q-1}\mathcal D_{a,q}.
+\]
+In particular, suppose $P_{m+1}=\mathcal D_{s+2m,q_m}P_m$, where $q_{m+1}=q_m-1$.
+If $TP_2=\sigma\mathcal D_{s,q_1}P_1$ for $\sigma\in\{1,-1\}$, then
+\[
+ TP_{m+1}=\sigma\mathcal D_{s,q_m}P_m\qquad(m\ge1).
+ \tag{T1}
+\]
+Indeed, applying $\mathcal D_{s+2m,q_m-1}$ to the identity at $m$ yields the next one by commutation. A root of $P_m$ at $j$ of order at least $r\ge1$ therefore gives roots of $P_{m+1}$ at $j$ and $j+2$ of order at least $r-1$. The unshifted recurrence preserves order $r$ at $j=s+2m$.
+
+\hd{Bernoulli seed.} Set $P_1(X)=B_D(X/2)$, where
+$B_D(z)=\sum_{i=0}^D\binom Di B_{D-i}z^i$. The coefficients are $p$-integral. For $0\le i<2b-1$ the index $D-i$ is odd and greater than one if $i$ is even. If $i$ is odd it is $p-k$ for $k=i+2<2b+1$ in the vanishing range. Thus $X^{2b-1}\mid P_1$. The Bernoulli difference and duplication formulas give
+\[
+ TP_1-P_1=D(X/2)^{D-1},\qquad
+ P_1(X+1)+P_1(X)=2^{1-D}B_D(X).
+\]
+Both follow by comparing coefficients in $te^{zt}/(e^t-1)$ over $\mathbb Q$, then reducing. Since $D-1\ge2b-1$, the same order holds at $1,2$.
+
+Take $s=0$, $q_m=D-m$, $\sigma=1$. The first identity above gives (T1) at $m=1$ since $\mathcal D_{0,D-1}$ kills $X^{D-1}$. For $m<b$, the leading coefficient of a degree-$D$ polynomial is multiplied by $m\ne0$ under the recurrence. At level $m\le b$ all integers $0,\ldots,2m$ have order at least $2b-m$. The interior even ones have order at least $2b-m+1$, since at each step the old right endpoint keeps its full order and earlier interior points lose at most one. The points are distinct. Hence
+\[
+ P_b=\left(\prod_{j=0}^{2b}(X-j)\right)^b
+       \prod_{i=1}^{b-1}(X-2i)\,R,\qquad
+ e:=\deg R=p-1-2b^2-2b .
+ \tag{T2}
+\]
+In particular $e\ge0$ is even and $2p-1-(2b+1)^2=2e$. This already proves $\delta_p^2\le2p-1$, including the empty run $b=1$.
+
+\hd{Euler seed.} Now $2b+1=\delta_p(E)$. Start with $P_1=\sum_{i=0}^D\binom Di E_{D-i}X^i$. The odd Euler numbers vanish, and the preceding argument at zero gives $X^{2b-1}\mid P_1$. Multiplying the generating function by $e^{2t}+1$ gives
+$TP_1+P_1=2(X+1)^D$. Use $s=-1$, $q_m=p-1-m$ and $\sigma=-1$. Since $q_1=D$, the operator $\mathcal D_{-1,D}$ annihilates $(X+1)^D$, giving (T1).
+
+Inductively $\deg P_m\le q_m$, since the coefficient of degree $q_m$ cancels at the next step. If $P_{m+1}=0$, the two formulas give $2mP_m'=0$, then $q_mP_m=0$. Both multipliers are units for $1\le m<b$, contradicting $P_1\ne0$ by descent. The $b$ distinct points $0,2,\ldots,2b-2$ have order at least $b$ at level $b$. Consequently $b^2\le p-1-b$, proving $\delta_p(E)^2\le4p-3$.
+
+\subsection{2.2. Comparing the two leading orders}
+Return to the Bernoulli polynomial in~(T2). We claim $3e\ge2b-11$. This is immediate for $b\le5$ or $e\ge b$, so suppose $b\ge6$ and $e<b$. Write
+\[
+ c=2b-2,\qquad d=D-b,\qquad
+ u=(X+1)(X+2),\qquad v=(X-c-1)(X-c-2).
+\]
+Set $M=uv$, $Z=X(X-c)$, $U=u^bTR$ and $V=v^bR$. Factoring the overlapping grid points in (T2) gives
+\[
+ G=\left(\prod_{i=0}^{c}(X-i)\right)^b\prod_{i=1}^{b-2}(X-2i),
+ \qquad P_b=G\,\cdot\,(X-c)V,\qquad TP_b=GXU .
+\]
+Using (T1) at $m=b$, we obtain
+\[
+ \big((X-c)TP_b-XP_b\big)'=(d+1)(TP_b-P_b).
+\]
+Thus $(GJ)'=GL$ for $J=Z(U-V)$ and $L=(d+1)(XU-(X-c)V)$.
+
+For $0\le j<c$ write $G=(X-j)^q A$ with $A(j)\ne0$. Here $q=b$ for $j=0$ and for odd $j$, and $q=b+1$ for positive even $j$. Divide the derivative identity by $(X-j)^{q-1}$ to get
+\[
+ qAJ+(X-j)(AJ)'=(X-j)AL.
+\]
+Evaluation at $j$ gives $J(j)=0$, and differentiating once more gives $(q+1)J'(j)=L(j)$. The integers $q,q+1$ are nonzero in $\F$. At $j=0$ this yields
+\[
+ (b+1)U(0)=(b-d)V(0). \tag{T3}
+\]
+At $1\le j<c$ it gives $U(j)=V(j)$ and
+$(q+1)Z(j)(U'-V')(j)=(d+1)cV(j)$.
+
+For polynomials $f,g$ put $W(f,g)=f'g-fg'$ and define
+\[
+ B=Z\big(MW(TR,R)+bW(u,v)(TR)R\big).
+\]
+Multiply the last interior identity by $V(j)$. Since $ZW(U,V)=M^{b-1}B$ and $UV=M^b(TR)R$, cancellation gives
+\[
+ (q+1)B(j)=(d+1)cM(j)R(j+2)R(j) \qquad(1\le j<c).
+ \tag{T4}
+\]
+Indeed $M(j)\ne0$ throughout $0\le j<c$ as $c+2=2b<p$. This derivation permits zeros of $R$ on either parity.
+
+\subsection{2.3. The residual degree}
+Equal parities give equal $q$. Multiplying (T4) at $j$ and $j+2$ by the complementary factors shows that
+\[
+ C_*=(TB)MR-B(TM)(T^2R)
+\]
+vanishes at $1,\ldots,c-3$. At the even sites, (T3) and $U(j)=V(j)$ show that $R(j)=0$ if and only if $R(j+2)=0$ for $0\le j<c$ even. Indeed $b-d\equiv2b+2\not\equiv0\pmod p$ since $2b+1\le p-2$. One such zero would force $b$ distinct roots at $0,2,\ldots,c$, contrary to $e<b$. In particular $R(0)R(2)R(4)\ne0$. Since $d+1=p-1-b$ and $c$ are units, (T4) gives $B(2)\ne0$. But $B(0)=0$, so $C_*(0)\ne0$.
+
+For two polynomials of degrees at most $n\ge1$, both $W(f,g)$ and $(Tf)g-f(Tg)$ have degree at most $2n-2$. Each is alternating and bilinear. One may cancel the degree-$n$ term in one argument, and both differentiation and $T-1$ lower degree by at least one. It follows that $\deg B\le2e+4$ (for $e=0$ the first Wronskian is zero). Set $H=M(TR)R$, also of degree $2e+4$. Then
+\[
+ C_*(TR)=(TB)H-B(TH),\qquad
+ 2b-5\le\deg C_*\le 2(2e+4)-2-e=3e+6 .
+\]
+This proves the claim. As $e$ is even and nonnegative,
+$e\ge2\max\{0,\lceil(2b-11)/6\rceil\}$. Substituting $\delta_p=2b+1$ in~(T2) gives (1) and completes the proof of Theorem~1.\fin

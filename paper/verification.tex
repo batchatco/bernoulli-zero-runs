@@ -1,0 +1,12 @@
+\section{7. Formal verification and computational checks}
+We use Lean~4.35.0 and Mathlib
+\nolinkurl{56a005855ea17e0b0958f73ec801ae140b0a1679}. Each of the 38 proof modules was compiled from source against the pinned, prebuilt dependencies. The local audit checks 1,465 declarations, of which 1,369 are classified as theorems. It rejects unsafe and partial declarations and permits only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The verification script replays each module separately with \texttt{leanchecker}.
+
+\hd{Independent export.} The 13 statements in \nolinkurl{scripts/headlines.txt} were exported with their transitive dependencies. Lean4Lean and Nanoda checked the same export. The list comprises three Bernoulli statements, three Euler statements including the generating function, the two forms of Theorem~6, four interpolation statements and the new depth-two result. For example, \nolinkurl{Seki.Grid.exists_least_nonzero_depth_two_harmonic_sum} asserts the existence, minimality and bound for $k_p$ directly in terms of finite sums. It uses the congruence (7) from the previous formalization.
+
+\hd{Other results.} The local verification also includes Theorem~2, Corollary~3, the alternating Euler congruence and the periodic run bounds. These are retained from the original release. The arbitrary-interval Bernoulli argument using Adams' theorem and Kummer's congruence, and the generalized Bernoulli observation, are paper deductions. The export also includes results on interpolation for the finite logarithm, covering rank, normalization, symmetry and degree.
+
+\hd{Exact checks.} Independently of the proofs, \nolinkurl{scripts/check.py} tests the original series and alternating sums for primes through 599, the diagonal blocks and signed binomial changes through 73, and support counts through $h=29$. The expected output is included for comparison.
+
+\section*{Provenance and availability}
+Bradley Arthur Taylor directed the investigation. AI research and coding assistants contributed to proof development, Lean formalization and manuscript preparation. The \href{https://github.com/batchatco/bernoulli-zero-runs/tree/v1.1.0}{Lean sources and verification logs} accompany this revision. Zenodo archives \href{https://doi.org/10.5281/zenodo.25763045}{v1.1.0 (\nolinkurl{10.5281/zenodo.25763045})} and the \href{https://doi.org/10.5281/zenodo.25615447}{original v1.0.0}.

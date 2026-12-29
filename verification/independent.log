@@ -1,0 +1,131 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Appell.lean: OK
+AxiomAudit.lean: OK
+BernoulliHankel.lean: OK
+BernoulliSeed.lean: OK
+DepthTwoGrid.lean: OK
+EulerGrid.lean: OK
+EulerSeed.lean: OK
+Eulerian.lean: OK
+Graded.lean: OK
+GridCompare.lean: OK
+GridDegree.lean: OK
+GridFactors.lean: OK
+GridLocal.lean: OK
+GridSplit.lean: OK
+GridStep.lean: OK
+MainBounds.lean: OK
+MomentIdentity.lean: OK
+Simultaneous.lean: OK
+Strengthened.lean: OK
+TerminalArithmetic.lean: OK
+TerminalBoundary.lean: OK
+TerminalDefs.lean: OK
+TerminalExtension.lean: OK
+TerminalLift.lean: OK
+TerminalLine.lean: OK
+TerminalLocal.lean: OK
+TerminalMatrix.lean: OK
+TerminalModel.lean: OK
+TerminalMoments.lean: OK
+TerminalProduct.lean: OK
+TerminalRank.lean: OK
+TerminalReverse.lean: OK
+TerminalSeries.lean: OK
+TerminalSites.lean: OK
+TerminalSymmetry.lean: OK
+TerminalTheorem.lean: OK
+TerminalTop.lean: OK
+TerminalTriangle.lean: OK
+TerminalVertical.lean: OK
+Compiling BernoulliHankel
+Compiling Eulerian
+Compiling Simultaneous
+Compiling TerminalDefs
+Compiling MomentIdentity
+Compiling TerminalModel
+Compiling TerminalVertical
+Compiling BernoulliSeed
+Compiling TerminalSites
+Compiling TerminalTriangle
+Compiling TerminalLift
+Compiling GridStep
+Compiling TerminalProduct
+Compiling TerminalMatrix
+Compiling TerminalArithmetic
+Compiling GridFactors
+Compiling TerminalRank
+Compiling TerminalLocal
+Compiling GridDegree
+Compiling TerminalMoments
+Compiling EulerSeed
+Compiling TerminalExtension
+Compiling GridSplit
+Compiling EulerGrid
+Compiling TerminalLine
+Compiling GridLocal
+Compiling TerminalReverse
+Compiling Graded
+Compiling TerminalSymmetry
+Compiling GridCompare
+Compiling TerminalSeries
+Compiling MainBounds
+Compiling Strengthened
+Compiling TerminalTop
+Compiling TerminalBoundary
+Compiling TerminalTheorem
+Compiling Appell
+Compiling DepthTwoGrid
+'Seki.Grid.exists_least_nonzero_depth_two_harmonic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Grid.bernoulli_grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Grid.bernoulli_strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Grid.exists_bernoulli_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.EulerGrid.exists_euler_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Eulerian.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Eulerian.simultaneous_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.terminal_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.normalized_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.full_rank_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 38 modules, 1465 declarations, including 1369 theorem-kind constants. Allowed axioms [propext,
+ Classical.choice,
+ Quot.sound].
+Exporting 13 statements and their transitive dependencies
+Export path /tmp/tmp.c4Onyw8zfH/statements.jsonl
+f48d18d538b2cacefa6873b9c588612da1120ceb779e3b9866c96ddd1d0c7d7e  statements.jsonl
+  3221278 171487069 statements.jsonl
+PASS: all 13 integrated signatures match the statement log
+original.jsonl: OK
+depth.jsonl: OK
+statements.jsonl: OK
+PASS: original 12, depth-two and combined exports reproduced
+statements.jsonl: OK
+Found proof records for all 13 requested theorems
+Axioms Classical.choice, Quot.sound, propext
+Checking 13 exported statements
+Seki.Grid.bernoulli_grid_bound
+Seki.Grid.bernoulli_strengthened
+Seki.Grid.exists_bernoulli_offset
+Seki.EulerGrid.seki_euler_bound
+Seki.EulerGrid.exists_euler_offset
+Seki.eulerNumber_egf_mul_two_cosh
+Seki.Eulerian.simultaneous
+Seki.Eulerian.simultaneous_uniform
+Seki.Terminal.terminal_interpolation
+Seki.Terminal.normalized_interpolation
+Seki.Terminal.full_rank
+Seki.Terminal.full_rank_extension
+Seki.Grid.exists_least_nonzero_depth_two_harmonic_sum
+f48d18d538b2cacefa6873b9c588612da1120ceb779e3b9866c96ddd1d0c7d7e  statements.jsonl
+Lean4Lean
+checked 27958 declarations
+Nanoda
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 29350 declarations with no errors
+PASS: Lean4Lean and Nanoda checked the exported proof dependencies

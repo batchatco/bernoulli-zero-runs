@@ -1,0 +1,14 @@
+45303edee7fa56dc0d73705e44424287d16fdb33
+PASS: v1.0.0 Lean manifest and clean working tree
+PASS: Appell source, Lean and artifact manifests
+PASS: independent review manifest
+PASS: byte-identical copies of 4 proof modules from bernoulli-zero-runs
+PASS: byte-identical copies of 35 proof modules from seki-appell-lean
+PASS: reviewed Lean theorem and manuscript insert match byte for byte
+PASS: reviewed list, 12 types and 12-theorem export match byte for byte
+original.jsonl: OK
+depth.jsonl: OK
+statements.jsonl: OK
+depth.jsonl: OK
+PASS: isolated depth-two export matches the SHA-256 in the independent review
+PASS: new 13-theorem export matches the initial integrated build byte for byte

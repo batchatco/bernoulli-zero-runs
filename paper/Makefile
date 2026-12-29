@@ -1,30 +1,21 @@
-# Build the manuscript with pdfLaTeX (or containerized TeX Live via podman).
-#
-#   make            build main.pdf via podman (always runs two passes)
-#   make local      build main.pdf with local pdflatex (always runs two passes)
-#   make clean      remove LaTeX aux files (keep main.pdf)
-#   make realclean  remove aux files and main.pdf
-
-DOC       ?= main
-RUNNER    ?= podman
-TEX_IMAGE ?= docker.io/texlive/texlive:latest
-
-MOUNT    = --security-opt label=disable -v "$(CURDIR)":/work -w /work
-TEX      = $(RUNNER) run --rm $(MOUNT) $(TEX_IMAGE)
+# Two passes for cross-references. Override DOCS to build one document.
+DOCS ?= main
+RUNNER ?= podman
+TEX_IMAGE ?= docker.io/texlive/texlive@sha256:51a1e21b72829eca6a195c37715505fc441585786ae52ebef0f20da334c2efa7
+export SOURCE_DATE_EPOCH ?= 1798502400
+export FORCE_SOURCE_DATE = 1
 PDFLATEX = pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error
+BUILD = for doc in $(DOCS); do for pass in 1 2; do $(PDFLATEX) "$$doc.tex"; done; done
 
 .PHONY: all pdf local clean realclean
-
 all: pdf
-
 pdf:
-	$(TEX) bash -c "$(PDFLATEX) $(DOC).tex && $(PDFLATEX) $(DOC).tex"
-
+	$(RUNNER) run --rm --network=none --security-opt label=disable \
+		-v "$(CURDIR)":/work -w /work -e SOURCE_DATE_EPOCH -e FORCE_SOURCE_DATE \
+		$(TEX_IMAGE) sh -ec '$(BUILD)'
 local:
-	$(PDFLATEX) $(DOC).tex && $(PDFLATEX) $(DOC).tex
-
+	sh -ec '$(BUILD)'
 clean:
-	rm -f $(DOC).aux $(DOC).bbl $(DOC).blg $(DOC).fdb_latexmk $(DOC).fls $(DOC).log $(DOC).out $(DOC).synctex.gz $(DOC).toc
-
+	rm -f $(foreach ext,aux bbl blg fdb_latexmk fls log out synctex.gz toc,$(addsuffix .$(ext),$(DOCS)))
 realclean: clean
-	rm -f $(DOC).pdf
+	rm -f $(addsuffix .pdf,$(DOCS))

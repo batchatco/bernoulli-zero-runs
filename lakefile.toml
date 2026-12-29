@@ -1,6 +1,6 @@
 name = "bernoulli_zero_runs"
-version = "1.0.0"
-defaultTargets = ["MainBounds"]
+version = "1.1.0"
+defaultTargets = ["DepthTwoGrid"]
 
 [[require]]
 name = "mathlib"
@@ -8,13 +8,47 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
-name = "MainBounds"
+name = "DepthTwoGrid"
 srcDir = "lean"
-roots = ["MainBounds"]
+roots = ["DepthTwoGrid"]
 globs = [
-  "Graded",
   "BernoulliHankel",
+  "BernoulliSeed",
+  "GridStep",
+  "GridFactors",
+  "GridDegree",
+  "GridSplit",
+  "GridLocal",
+  "GridCompare",
+  "Strengthened",
   "MomentIdentity",
-  "MainBounds"
+  "EulerSeed",
+  "EulerGrid",
+  "Eulerian",
+  "Simultaneous",
+  "Graded",
+  "MainBounds",
+  "TerminalDefs",
+  "TerminalModel",
+  "TerminalSites",
+  "TerminalTriangle",
+  "TerminalProduct",
+  "TerminalLocal",
+  "TerminalArithmetic",
+  "TerminalMoments",
+  "TerminalSeries",
+  "TerminalLine",
+  "TerminalTop",
+  "TerminalVertical",
+  "TerminalLift",
+  "TerminalBoundary",
+  "TerminalTheorem",
+  "TerminalReverse",
+  "TerminalSymmetry",
+  "TerminalMatrix",
+  "TerminalRank",
+  "TerminalExtension",
+  "Appell",
+  "DepthTwoGrid"
 ]
 moreLeanArgs = ["-j1", "-s65536", "-DElab.async=false", "-DwarningAsError=true", "-DautoImplicit=false"]

@@ -1,0 +1,133 @@
+Matched the published exact arithmetic tests.
+Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Appell.lean: OK
+AxiomAudit.lean: OK
+BernoulliHankel.lean: OK
+BernoulliSeed.lean: OK
+DepthTwoGrid.lean: OK
+EulerGrid.lean: OK
+EulerSeed.lean: OK
+Eulerian.lean: OK
+Graded.lean: OK
+GridCompare.lean: OK
+GridDegree.lean: OK
+GridFactors.lean: OK
+GridLocal.lean: OK
+GridSplit.lean: OK
+GridStep.lean: OK
+MainBounds.lean: OK
+MomentIdentity.lean: OK
+Simultaneous.lean: OK
+Strengthened.lean: OK
+TerminalArithmetic.lean: OK
+TerminalBoundary.lean: OK
+TerminalDefs.lean: OK
+TerminalExtension.lean: OK
+TerminalLift.lean: OK
+TerminalLine.lean: OK
+TerminalLocal.lean: OK
+TerminalMatrix.lean: OK
+TerminalModel.lean: OK
+TerminalMoments.lean: OK
+TerminalProduct.lean: OK
+TerminalRank.lean: OK
+TerminalReverse.lean: OK
+TerminalSeries.lean: OK
+TerminalSites.lean: OK
+TerminalSymmetry.lean: OK
+TerminalTheorem.lean: OK
+TerminalTop.lean: OK
+TerminalTriangle.lean: OK
+TerminalVertical.lean: OK
+Compiling BernoulliHankel
+Compiling BernoulliSeed
+Compiling GridStep
+Compiling GridFactors
+Compiling GridDegree
+Compiling GridSplit
+Compiling GridLocal
+Compiling GridCompare
+Compiling Strengthened
+Compiling MomentIdentity
+Compiling EulerSeed
+Compiling EulerGrid
+Compiling Eulerian
+Compiling Simultaneous
+Compiling Graded
+Compiling MainBounds
+Compiling TerminalDefs
+Compiling TerminalModel
+Compiling TerminalSites
+Compiling TerminalTriangle
+Compiling TerminalProduct
+Compiling TerminalLocal
+Compiling TerminalArithmetic
+Compiling TerminalMoments
+Compiling TerminalSeries
+Compiling TerminalLine
+Compiling TerminalTop
+Compiling TerminalVertical
+Compiling TerminalLift
+Compiling TerminalBoundary
+Compiling TerminalTheorem
+Compiling TerminalReverse
+Compiling TerminalSymmetry
+Compiling TerminalMatrix
+Compiling TerminalRank
+Compiling TerminalExtension
+Compiling Appell
+Compiling DepthTwoGrid
+'Seki.Grid.exists_least_nonzero_depth_two_harmonic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Grid.bernoulli_grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Grid.bernoulli_strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Grid.exists_bernoulli_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.EulerGrid.exists_euler_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Eulerian.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Eulerian.simultaneous_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.terminal_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.normalized_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seki.Terminal.full_rank_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 38 modules, 1465 declarations, including 1369 theorem-kind constants. Allowed axioms [propext,
+ Classical.choice,
+ Quot.sound].
+replaying BernoulliHankel
+replaying BernoulliSeed
+replaying GridStep
+replaying GridFactors
+replaying GridDegree
+replaying GridSplit
+replaying GridLocal
+replaying GridCompare
+replaying Strengthened
+replaying MomentIdentity
+replaying EulerSeed
+replaying EulerGrid
+replaying Eulerian
+replaying Simultaneous
+replaying Graded
+replaying MainBounds
+replaying TerminalDefs
+replaying TerminalModel
+replaying TerminalSites
+replaying TerminalTriangle
+replaying TerminalProduct
+replaying TerminalLocal
+replaying TerminalArithmetic
+replaying TerminalMoments
+replaying TerminalSeries
+replaying TerminalLine
+replaying TerminalTop
+replaying TerminalVertical
+replaying TerminalLift
+replaying TerminalBoundary
+replaying TerminalTheorem
+replaying TerminalReverse
+replaying TerminalSymmetry
+replaying TerminalMatrix
+replaying TerminalRank
+replaying TerminalExtension
+replaying Appell
+replaying DepthTwoGrid
+PASS: clean build and individual kernel replay of 38 modules

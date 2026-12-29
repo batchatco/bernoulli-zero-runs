@@ -1,0 +1,104 @@
+Seki.Grid.bernoulli_grid_bound : ∀ (p : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ (δ : ℕ),
+        Odd δ →
+          3 ≤ δ →
+            δ ≤ p - 2 → (∀ (k : ℕ), Odd k → 3 ≤ k → k < δ → ↑p ∣ (_root_.bernoulli (p - k)).num) → δ ^ 2 ≤ 2 * p - 1
+Seki.Grid.bernoulli_strengthened : ∀ (p : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ (δ : ℕ),
+        Odd δ →
+          3 ≤ δ →
+            δ ≤ p - 2 →
+              (∀ (k : ℕ), Odd k → 3 ≤ k → k < δ → ↑p ∣ (_root_.bernoulli (p - k)).num) →
+                δ ^ 2 + 4 * ((δ - 12 + 5) / 6) ≤ 2 * p - 1
+Seki.Grid.exists_bernoulli_offset : ∀ (p : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      ∃ δ,
+        Odd δ ∧
+          3 ≤ δ ∧
+            δ ≤ p - 2 ∧
+              δ ^ 2 + 4 * ((δ - 12 + 5) / 6) ≤ 2 * p - 1 ∧
+                ¬↑p ∣ (_root_.bernoulli (p - δ)).num ∧
+                  ∀ (k : ℕ), Odd k → 3 ≤ k → k < δ → ↑p ∣ (_root_.bernoulli (p - k)).num
+@Seki.EulerGrid.seki_euler_bound : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)],
+  5 ≤ p →
+    ∀ {δ : ℕ},
+      Odd δ →
+        3 ≤ δ → δ ≤ p - 2 → (∀ (k : ℕ), Odd k → 3 ≤ k → k < δ → ↑(Seki.eulerNumber (p - k)) = 0) → δ ^ 2 ≤ 4 * p - 3
+Seki.EulerGrid.exists_euler_offset : ∀ (p : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      ∃ δ,
+        Odd δ ∧
+          3 ≤ δ ∧
+            δ ≤ p - 2 ∧
+              δ ^ 2 ≤ 4 * p - 3 ∧
+                ↑(Seki.eulerNumber (p - δ)) ≠ 0 ∧ ∀ (k : ℕ), Odd k → 3 ≤ k → k < δ → ↑(Seki.eulerNumber (p - k)) = 0
+Seki.eulerNumber_egf_mul_two_cosh : (PowerSeries.mk fun n => ↑(Seki.eulerNumber n) / ↑n.factorial) *
+    (PowerSeries.exp ℚ + (PowerSeries.rescale (-1)) (PowerSeries.exp ℚ)) =
+  2
+@Seki.Eulerian.simultaneous : ∀ {K : Type u_1} [inst : Field K] {p : ℕ} [CharP K p] [Fact (Nat.Prime p)] {w a : ℕ}
+  (s : Finset K) (L : K → ℕ),
+  1 ≤ a →
+    (∀ x ∈ s, 1 ≤ L x) →
+      (∀ x ∈ s, w + L x ≤ p - 2) →
+        (∀ x ∈ s, L x ≤ rootMultiplicity x (Seki.Eulerian.A w)) → a * ∑ x ∈ s, (L x + 1 - a) ≤ w
+@Seki.Eulerian.simultaneous_uniform : ∀ {K : Type u_1} [inst : Field K] {p : ℕ} [CharP K p] [Fact (Nat.Prime p)]
+  {w L : ℕ} (s : Finset K),
+  1 ≤ L →
+    w + L ≤ p - 2 →
+      (∀ x ∈ s, L ≤ rootMultiplicity x (Seki.Eulerian.A w)) → s.card * ((L + 1) ^ 2 / 4) ≤ w ∧ s.card * L ^ 2 ≤ 4 * w
+Seki.Terminal.terminal_interpolation : ∀ (p : ℕ) [inst : Fact (Nat.Prime p)],
+  5 ≤ p →
+    ∃ δ,
+      Odd δ ∧
+        3 ≤ δ ∧
+          δ ≤ p - 2 ∧
+            ¬↑p ∣ (_root_.bernoulli (p - δ)).num ∧
+              (∀ (k : ℕ), Odd k → 3 ≤ k → k < δ → ↑p ∣ (_root_.bernoulli (p - k)).num) ∧
+                ∃ Q,
+                  Q ≠ 0 ∧
+                    Seki.Terminal.Vertical (p - 5) ((p - 5) / 2) Q ∧
+                      (∀ (P : (ZMod p)[X][X]), Seki.Terminal.Vertical (p - 5) ((p - 5) / 2) P → ∃ a, P = C (C a) * Q) ∧
+                        (∀ (P : (ZMod p)[X][X]),
+                            Seki.Terminal.Vertical (p - 5) ((p - 5) / 2) P →
+                              P ≠ 0 → P.natDegree = p - 2 - δ ∧ δ = p - 2 - P.natDegree) ∧
+                          ∀ (P : (ZMod p)[X][X]), Seki.Terminal.Vertical (p - 4) ((p - 3) / 2) P → P = 0
+@Seki.Terminal.normalized_interpolation : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)],
+  5 ≤ p →
+    ∃ Q,
+      Seki.Terminal.Vertical (p - 5) ((p - 5) / 2) Q ∧
+        eval 0 (Q.coeff 0) = 1 ∧
+          (∀ (P : (ZMod p)[X][X]), Seki.Terminal.Vertical (p - 5) ((p - 5) / 2) P → eval 0 (P.coeff 0) = 1 → P = Q) ∧
+            Seki.Terminal.reflectSlope Q = Q ∧
+              Seki.Terminal.invertSlope (p - 5) Q = Q ∧
+                (Q.coeff 0).natDegree = p - 5 ∧
+                  ∀ j ≤ p - 5, eval 0 (Q.coeff j) = 6 * Seki.bernoulliMod p (j + 2) / ↑j.factorial
+@Seki.Terminal.full_rank : ∀ {p K : ℕ} [inst : Fact (Nat.Prime p)],
+  5 ≤ p →
+    (p - 1) / 2 ≤ K →
+      K ≤ p - 2 →
+        Function.Surjective ⇑(Seki.Terminal.interpolation p K) ∧
+          Module.finrank (ZMod p) ↥(Seki.Terminal.interpolation p K).ker = (p - 2 - K) * (p - 1 - K) / 2
+@Seki.Terminal.full_rank_extension : ∀ {p K : ℕ} [inst : Fact (Nat.Prime p)] (L : Type u_1) [inst_1 : Field L]
+  [inst_2 : CharP L p],
+  5 ≤ p →
+    (p - 1) / 2 ≤ K →
+      K ≤ p - 2 →
+        Function.Surjective ⇑(Seki.Terminal.interpolationExtension p K L) ∧
+          Module.finrank L ↥(Seki.Terminal.interpolationExtension p K L).ker = (p - 2 - K) * (p - 1 - K) / 2
+Seki.Grid.exists_least_nonzero_depth_two_harmonic_sum : ∀ (p : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      ∃ k,
+        Odd k ∧
+          3 ≤ k ∧
+            k ≤ p - 2 ∧
+              k ^ 2 + 4 * ((k - 12 + 5) / 6) ≤ 2 * p - 1 ∧
+                ∑ j ∈ Finset.Ico 1 p, ∑ i ∈ Finset.Ico 1 j, (↑i)⁻¹ * (↑j ^ (k - 1))⁻¹ ≠ 0 ∧
+                  ∀ (m : ℕ),
+                    Odd m → 3 ≤ m → m < k → ∑ j ∈ Finset.Ico 1 p, ∑ i ∈ Finset.Ico 1 j, (↑i)⁻¹ * (↑j ^ (m - 1))⁻¹ = 0

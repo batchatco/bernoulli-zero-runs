@@ -1,5 +1,8 @@
 # Lean / Lake build outputs
 .lake/
+/build/
+/proofs/
+/*.jsonl.gz
 *.olean
 *.ilean
 *.c

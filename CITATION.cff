@@ -1,14 +1,14 @@
 cff-version: 1.2.0
-message: "If you use this formalization or preprint, please cite it as below."
+message: "Please cite this release when using the revised manuscript or its formalization."
 title: "Consecutive zeros of Bernoulli, Genocchi, and Euler numbers modulo a prime"
 type: software
 authors:
   - family-names: Taylor
     given-names: Bradley Arthur
     orcid: "https://orcid.org/0009-0006-5164-4676"
-date-released: "2026-12-24"
-version: "1.0.0"
-doi: "10.5281/zenodo.25615446"
+version: "1.1.0"
+date-released: "2026-12-29"
+doi: "10.5281/zenodo.25763045"
 license:
   - MIT
   - CC-BY-4.0
@@ -23,3 +23,6 @@ keywords:
   - irregular primes
   - finite multiple zeta values
   - Hankel determinants
+  - Appell polynomials
+  - Eulerian polynomials
+  - finite logarithm

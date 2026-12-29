@@ -35,5 +35,5 @@ jobs:
           mapfile -t imports < <(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' lean/*.lean | sort -u)
           lake exe cache get "${imports[@]}"
 
-      - name: Build, run AxiomAudit, and replay all 4 modules with leanchecker
+      - name: Build, run AxiomAudit, and replay all 38 modules with leanchecker
         run: bash scripts/verify_lean.sh

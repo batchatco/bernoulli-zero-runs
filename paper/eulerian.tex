@@ -1,0 +1,39 @@
+\section{6. Simultaneous multiplicities of Eulerian roots}
+The grid argument has a second application in which several distinct roots contribute to a single degree count. Over any field $K$ of characteristic $p$, let
+\[
+ A_1(Z)=1,\qquad
+ A_{r+1}(Z)=(1+rZ)A_r(Z)+Z(1-Z)A'_r(Z)\qquad(r\ge1).
+\]
+The polynomial $A_{w+1}$ has degree at most $w$. Its values at $0$ and $1$ are $1$ and $(w+1)!$.
+
+\thm{6}{Let $w\ge1$ and let $S$ be a finite set of distinct roots of $A_{w+1}$ in $K$. For each $\alpha\in S$ choose a positive integer $L_\alpha$ no larger than its multiplicity and satisfying $w+L_\alpha\le p-2$. For every integer $a\ge1$,
+\[
+ a\sum_{\alpha\in S}\max(0,L_\alpha+1-a)\le w.
+ \tag{8}
+\]
+In particular, if $k$ distinct roots have multiplicity at least $L\ge1$ and $w+L\le p-2$, then
+$k\lfloor(L+1)^2/4\rfloor\le w$ and $kL^2\le4w$.}
+
+\pf Put $b_\alpha=\max(0,L_\alpha+1-a)$ and $m=\sum b_\alpha$. We can assume $m>0$. Thus $m\le w$, $w+a\le p-2$, and $0,1\notin S$. For $P\in K[Y]$ and $i\ge0$ define
+\[
+ H_i(P)(Z)=\sum_{j=0}^{p-1}\big([Y^i]P(Y+j)\big) Z^j,\qquad
+ M_n(Z)=\sum_{j=0}^{p-1} j^n Z^j ,
+\]
+where $j^0=1$ also for $j=0$. Starting with $M_0=(1-Z)^{p-1}$ and applying $Z\,d/dZ$ successively gives
+$M_{w+1}=Z A_{w+1}(Z)(1-Z)^{p-w-2}$ by the recurrence above. Each further application reduces any prescribed positive root order by at most one. For $P=Y^{w+a}$ and $0\le i<a$ we therefore have
+\[
+ H_i(P)=\binom{w+a}{i}M_{w+a-i},\qquad
+ \prod_{\alpha\in S}(Z-\alpha)^{b_\alpha}\mid H_i(P).
+\]
+The polynomial $P$ has a zero of order at least $a$ at zero.
+
+Choose a remaining factor $Z-\alpha$ and replace $P$ by
+$Q(Y)=\sum_{j=0}^{p-1}\alpha^jP(Y+j)$. Then $[Y^i]Q=H_i(P)(\alpha)=0$ for $i<a$. Telescoping gives
+\[
+ Q(Y)-\alpha Q(Y+1)=(1-\alpha^p)P(Y).
+\]
+Since $1-\alpha^p=(1-\alpha)^p\ne0$, the polynomial $Q$ is nonzero and $\deg Q\le\deg P$. If $P$ vanishes to order at least $a$ at $0,\ldots,t$, the identity propagates that order for $Q$ from $0$ through $t+1$. Moreover $Z H_i(Q(Y+1))=H_i(Q)$ for $i<a$, since the term crossing the end of the period has coefficient $[Y^i]Q=0$. Hence
+\[
+ (Z-\alpha)H_i(Q)=Z(1-\alpha^p)H_i(P)\qquad(0\le i<a).
+\]
+All required factors remain except the single copy just used. After $m$ steps we have a nonzero polynomial of degree at most $w+a$ with order at least $a$ at each of $0,\ldots,m$. These points are distinct because $m\le w<p$. Thus $a(m+1)\le w+a$. Taking $a=\lfloor(L+1)/2\rfloor$ gives the stated uniform bounds.\fin
